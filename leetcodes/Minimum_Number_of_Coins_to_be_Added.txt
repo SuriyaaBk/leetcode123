@@ -1,0 +1,17 @@
+int compare(const void* a,const void* b) {
+    return *(int*)a - *(int*)b;
+}
+int minimumAddedCoins(int* coins, int coinsSize, int target) {
+    qsort(coins,coinsSize,sizeof(int),compare);
+    int i = 0,ans = 0, miss = 1;
+    while(miss <= target) {
+        if(i < coinsSize && coins[i] <= miss) {
+            miss += coins[i];
+            i++;
+        } else {
+            miss += miss;
+            ans++;
+        }
+    }
+    return ans;
+}
