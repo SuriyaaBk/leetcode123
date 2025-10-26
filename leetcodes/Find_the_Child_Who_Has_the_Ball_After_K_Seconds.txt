@@ -1,0 +1,7 @@
+int numberOfChild(int n, int k) {
+    n--;
+    int a = k / n;
+    int b = k % n;
+    if(a % 2 == 1) return n - b;
+    return b;
+}
