@@ -1,0 +1,16 @@
+bool canBeEqual(int* target, int targetSize, int* arr, int arrSize) {
+    bool ans = true;
+    int* hash = (int*)calloc(1001,sizeof(int));
+    for(int i = 0; i < arrSize; i++) {
+        hash[arr[i]]++;
+    }
+    for(int i = 0; i < targetSize; i++){
+        hash[target[i]]--;
+        if(hash[target[i]] < 0){
+            ans = false;
+            break;
+        }
+    }
+    free(hash);
+    return ans;
+}
