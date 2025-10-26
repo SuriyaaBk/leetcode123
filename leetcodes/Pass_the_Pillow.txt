@@ -1,0 +1,7 @@
+int passThePillow(int n, int time) {
+    n--;
+    int a = time / n;
+    int b = time % n;
+    if(a % 2 == 1) return n - b + 1;
+    return b + 1;
+}
