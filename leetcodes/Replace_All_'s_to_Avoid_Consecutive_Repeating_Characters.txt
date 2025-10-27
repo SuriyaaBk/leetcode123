@@ -1,0 +1,19 @@
+char* modifyString(char* s) {
+    int ind = strlen(s);
+    if(s[0] == '?') {
+        if(s[1] != 'a') s[0] = 'a';
+        else s[0] = 'b';
+    }
+    if(s[ind - 1] == '?') {
+        if(s[ind - 2] != 'a') s[ind - 1] = 'a';
+        else s[ind - 1] = 'b';
+    }
+    for(int i = 1; i < ind - 1; i++) {
+        if(s[i] == '?') {
+            if(s[i - 1] != 'a' && s[i + 1] != 'a') s[i] = 'a';
+            else if(s[i - 1] != 'b' && s[i + 1] != 'b') s[i] = 'b';
+            else s[i] = 'c';
+        }
+    }
+    return s;
+}
