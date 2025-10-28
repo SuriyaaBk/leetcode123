@@ -1,0 +1,18 @@
+char* reverseWords(char* s) {
+    int len = strlen(s), i = 0, l = 0, r = 0;
+    while(r < len) {
+        while(r < len && s[r] != ' ') r++;
+        int i = r;
+        r--;
+        while(l <= r) {
+            char c = s[l];
+            s[l] = s[r];
+            s[r] = c;
+            r--;
+            l++;
+        } 
+        l = i + 1;
+        r = i + 2;
+    }
+    return s;
+}
