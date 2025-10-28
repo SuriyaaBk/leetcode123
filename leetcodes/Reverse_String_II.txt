@@ -1,0 +1,26 @@
+char* reverseStr(char* s, int k) {
+    int len = strlen(s), l = 0, r = k - 1;
+    while(r < len) {
+        int i = r;
+        while(l <= r) {
+            char c = s[l];
+            s[l] = s[r];
+            s[r] = c;
+            l++;
+            r--;
+        }
+        l = i + k + 1;
+        r = i + k + k;
+    }
+    if(k > r - l) {
+        r = len - 1;
+        while(l <= r) {
+            char c = s[l];
+            s[l] = s[r];
+            s[r] = c;
+            l++;
+            r--;
+        }
+    }
+    return s;
+}
