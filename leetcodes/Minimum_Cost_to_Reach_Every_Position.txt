@@ -1,0 +1,14 @@
+/**
+ * Note: The returned array must be malloced, assume caller calls free().
+ */
+ #define MIN(a,b) (a < b ? a : b)
+int* minCosts(int* cost, int costSize, int* returnSize) {
+    int* ans = (int*)malloc(costSize * sizeof(int));
+    *returnSize = costSize;
+    int min = cost[0];
+    for(int i = 0; i < costSize; i++) {
+        min = MIN(min , cost[i]);
+        ans[i] = min;
+    }
+    return ans;
+}
