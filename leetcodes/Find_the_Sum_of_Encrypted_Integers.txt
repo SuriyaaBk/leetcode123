@@ -1,0 +1,22 @@
+#define MAX(a,b) (a > b ? a : b)
+int sumOfEncryptedInt(int* nums, int numsSize) {
+    int ans = 0;
+    for(int i = 0; i < numsSize; i++) {
+        if(nums[i] == 1000) ans += 1111;
+        else if(nums[i] >=100 && nums[i] < 1000) {
+            int ones = nums[i] % 10;
+            int tens = (nums[i] / 10) % 10;
+            int huns = nums[i] / 100;
+            int max_digit = MAX(ones , MAX(tens , huns));
+            ans += (111 * max_digit);
+        } else if(nums[i] >= 10 && nums[i] < 100) {
+            int ones = nums[i] % 10;
+            int tens = nums[i] / 10;
+            int max_digit = MAX(ones , tens);
+            ans += (11 * max_digit);
+        } else {
+            ans += nums[i];
+        }
+    }
+    return ans;
+}
