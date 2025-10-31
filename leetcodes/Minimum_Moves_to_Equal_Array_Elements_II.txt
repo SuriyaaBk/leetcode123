@@ -1,0 +1,13 @@
+int compare(const void* a,const void* b) {
+    return *(int*)a - *(int*)b;
+}
+int minMoves2(int* nums, int numsSize) {
+    qsort(nums,numsSize,sizeof(int),compare);
+    int ans = 0 , left = 0, right = numsSize - 1;
+    while(left < right) {
+        ans += nums[right] - nums[left];
+        left++;
+        right--; 
+    }
+    return ans;
+}
