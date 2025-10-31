@@ -1,0 +1,24 @@
+char* customSortString(char* order, char* s) {
+    int* hash = (int*)calloc(26,sizeof(int));
+    int len;
+    for(len = 0; s[len] != '\0'; len++) {
+        hash[s[len] - 'a']++;
+    }
+    char* ans = (char*)malloc((len + 1) * sizeof(char));
+    int ind = 0;
+    for(int i = 0; order[i] != '\0'; i++) {
+        while(hash[order[i] - 'a'] > 0) {
+            ans[ind++] = order[i];
+            hash[order[i] - 'a']--;
+        }
+    }
+    for(int i = 0; i < 26; i++) {
+        while(hash[i] > 0) {
+            ans[ind++] = 'a' + i;
+            hash[i]--;
+        }
+    }
+    free(hash);
+    ans[ind] = '\0';
+    return ans;
+}
