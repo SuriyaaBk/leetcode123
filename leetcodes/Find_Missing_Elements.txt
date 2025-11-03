@@ -1,0 +1,21 @@
+/**
+ * Note: The returned array must be malloced, assume caller calls free().
+ */
+#define MIN(a,b) (a < b ? a : b)
+#define MAX(a,b) (a > b ? a : b)
+int* findMissingElements(int* nums, int numsSize, int* returnSize) {
+    int* hash = (int*)malloc(101 * sizeof(int));
+    int* ans = (int*)malloc(100 * sizeof(int));
+    int ind = 0, min = nums[0], max = nums[0];
+    for(int i = 0; i < numsSize; i++) {
+        hash[nums[i]] = 1;
+        min = MIN(min, nums[i]);
+        max = MAX(max, nums[i]); 
+    }
+    for(int i = min + 1; i < max; i++) {
+        if(hash[i] != 1) ans[ind++] = i;
+    }
+    free(hash);
+    *returnSize = ind;
+    return ans;
+}
