@@ -1,0 +1,16 @@
+
+
+char * defangIPaddr(char * address){
+    char* ans = (char*)malloc(25 * sizeof(int));
+    int ind = 0;
+    for(int i = 0; address[i] != '\0'; i++) {
+        if(address[i] != '.') ans[ind++] = address[i];
+        else {
+            ans[ind++] = '[';
+            ans[ind++] = '.';
+            ans[ind++] = ']';
+        }
+    }
+    ans[ind] = '\0';
+    return ans;
+}
