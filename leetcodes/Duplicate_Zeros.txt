@@ -1,0 +1,14 @@
+void duplicateZeros(int* arr, int arrSize) {
+    int* ans = (int*)malloc(arrSize * sizeof(int));
+    int ind = 0;
+    for(int i = 0; ind < arrSize; i++) {
+        if(arr[i] != 0) ans[ind++] = arr[i];
+        else {
+            ans[ind++] = 0;
+            if(ind >= arrSize) break;
+            ans[ind++] = 0;
+        }
+    }
+    for(int i = 0; i < arrSize; i++) arr[i] = ans[i];
+    free(ans);
+}
