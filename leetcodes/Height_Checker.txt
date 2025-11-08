@@ -1,0 +1,13 @@
+int compare(const void* a, const void* b) {
+    return *(int*)a - *(int*)b;
+}
+int heightChecker(int* heights, int heightsSize) {
+    int* hash = (int*)malloc(heightsSize * sizeof(int));
+    for(int i = 0; i < heightsSize; i++) hash[i] = heights[i];
+    qsort(hash,heightsSize,sizeof(int),compare);
+    int ans = 0;
+    for(int i = 0; i < heightsSize; i++) {
+        if(hash[i] != heights[i]) ans++;
+    }
+    return ans;
+}
