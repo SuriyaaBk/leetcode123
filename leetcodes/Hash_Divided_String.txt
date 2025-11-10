@@ -1,0 +1,14 @@
+char* stringHash(char* s, int k) {
+    int len = strlen(s), ind = 0;
+    char* ans = (char*)malloc((len / k + 1) * sizeof(char));
+    for(int i = 0; i < len; i += k) {
+        int sum = 0;
+        for(int j = i; j - i < k; j++) {
+            int num = s[j] - 'a';
+            sum += num;
+        }
+        ans[ind++] = (sum % 26) + 'a';
+    }
+    ans[ind] = '\0';
+    return ans;
+}
