@@ -1,0 +1,13 @@
+int maxOperations(char* s) {
+    int ones = 0, ans = 0;
+    if(s[0] == '1') ones++;
+    for(int i = 1; s[i] != '\0'; i++) {
+        if(s[i] == '1') {
+            ones++;
+        }
+        else if(s[i - 1] == '1') {
+            ans += ones;
+        }
+    }
+    return ans;
+}
