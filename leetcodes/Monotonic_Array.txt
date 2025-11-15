@@ -1,0 +1,9 @@
+bool isMonotonic(int* nums, int numsSize) {
+    int inc = 1, dec = 1;
+    for(int i = 1; i < numsSize; i++) {
+        if(nums[i] <= nums[i - 1]) dec++;
+        if(nums[i] >= nums[i - 1]) inc++;
+    }
+    if(dec == numsSize || inc == numsSize) return true;
+    return false;
+}
