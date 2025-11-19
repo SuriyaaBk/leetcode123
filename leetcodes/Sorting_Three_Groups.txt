@@ -1,0 +1,10 @@
+#define MIN(a,b) (a < b ? a : b)
+int minimumOperations(int* nums, int numsSize) {
+    int dp[4] = {INT_MAX, 0, 0, 0};
+    for(int j = 0; j < numsSize; j++) {
+        for(int i = 1; i < 4; i++) {
+            dp[i] = MIN(dp[i] + (nums[j] != i), dp[i - 1]);
+        }
+    }
+    return dp[3];
+}
