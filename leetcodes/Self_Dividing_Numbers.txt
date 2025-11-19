@@ -1,0 +1,19 @@
+/**
+ * Note: The returned array must be malloced, assume caller calls free().
+ */
+int* selfDividingNumbers(int left, int right, int* returnSize) {
+    int* ans = (int*)malloc((right - left + 1) * sizeof(int));
+    int ind = 0;
+    while(left <= right) {
+        int n = left;
+        while(n > 0) {
+            int a = n % 10;
+            if(a == 0 || left % a != 0) break;
+            n /= 10;
+        }
+        if(n == 0) ans[ind++] = left;
+        left++;
+    }
+    *returnSize = ind;
+    return ans;
+}
