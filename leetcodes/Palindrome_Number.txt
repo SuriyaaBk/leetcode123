@@ -1,0 +1,11 @@
+bool isPalindrome(int x) {
+    if(x < 0) return false;
+    long a = 0;
+    int n = x;
+    while(n > 0) {
+        int b = n % 10;
+        a = (a * 10) + b;
+        n /= 10;
+    }
+    return a == x;
+}
