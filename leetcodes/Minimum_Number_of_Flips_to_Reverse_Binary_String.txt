@@ -1,0 +1,12 @@
+int minimumFlips(int n) {
+    int* hash = (int*)malloc(32 * sizeof(int));
+    int ans = 0, l = 0, r = 0;
+    while(n > 0) {
+        hash[r++] = n % 2;
+        n /= 2;
+    }
+    while(l < r) {
+        ans += (hash[l++] ^ hash[--r]);
+    }
+    return 2 * ans;
+}
