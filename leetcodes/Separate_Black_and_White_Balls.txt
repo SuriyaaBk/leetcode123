@@ -1,0 +1,9 @@
+long long minimumSteps(char* s) {
+    int ones = 0;
+    long long ans = 0;
+    for(int i = 0; s[i] != '\0'; i++) {
+        if(s[i] == '1') ones++;
+        else ans += ones;
+    }
+    return ans;
+}
