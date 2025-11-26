@@ -1,0 +1,20 @@
+#define MAX(a,b) (a > b ? a : b)
+int maxGoodNumber(int* nums, int numsSize) {
+    int ans = 0, n = 0, m = 1;
+    int pos[18] = {0,1,2,0,2,1,1,0,2,1,2,0,2,0,1,2,1,0};
+    for(int i = 0; i < 18; i++) {
+        if(i % 3 == 0) {
+            ans = MAX(ans, n);
+            n = 0;
+            m = 1;
+        }
+        int temp = nums[pos[i]];
+        while(temp > 0) {
+            n += (m * (temp & 1));
+            m <<= 1;
+            temp >>= 1;
+        }
+    }
+    ans = MAX(ans, n);
+    return ans; 
+}
