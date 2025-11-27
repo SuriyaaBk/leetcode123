@@ -1,0 +1,9 @@
+int minElements(int* nums, int numsSize, int limit, int goal) {
+    long long ans = 0, sum = 0;
+    for(int i = 0; i < numsSize; i++) sum += nums[i];
+    long long target = llabs(goal - sum);
+    if(target == 0) return 0;
+    long long rem = target % limit == 0 ? 0 : 1;
+    ans = (target / limit) + rem;
+    return ans;
+}
