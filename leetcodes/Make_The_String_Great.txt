@@ -1,0 +1,9 @@
+char* makeGood(char* s) {
+    int ind = 1;
+    for(int i = 1; s[i] != '\0'; i++) {
+        if(ind > 0 && abs(s[ind - 1] - s[i]) == 32) ind--;
+        else s[ind++] = s[i];
+    }
+    s[ind] = '\0';
+    return s;
+}
