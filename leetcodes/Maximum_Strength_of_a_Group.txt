@@ -1,0 +1,18 @@
+long long maxStrength(int* nums, int numsSize) {
+    if(numsSize == 1) return nums[0];
+    long long ans = 1;
+    int zeros = 0, neg = 0;
+    for(int i = 0; i < numsSize; i++) {
+        if(nums[i] != 0) ans *= nums[i];
+        else zeros++;
+        if(nums[i] < 0) neg++;
+    }
+    if(zeros == numsSize) return 0;
+    else if((neg == 1) && zeros > 0 && (neg + zeros) == numsSize) return 0;
+    else if(ans > 0) return ans;
+    long long max = ans;
+    for(int i = 0; i < numsSize; i++) {
+        if(nums[i] < 0 && (max / nums[i]) > ans) ans = max / nums[i];
+    }
+    return ans;
+}
