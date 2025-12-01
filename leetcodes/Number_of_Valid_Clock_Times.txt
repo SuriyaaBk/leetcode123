@@ -1,0 +1,12 @@
+int countTime(char* time) {
+    int ans = 1;
+    if((time[0] == '0' || time[0] == '1') && time[1] == '?') ans *= 10;
+    else if(time[0] == '2' && time[1] == '?') ans *= 4;
+    if(time[1] < '4' && time[0] == '?') ans *= 3;
+    else if(time[1] <= '9' && time[1] >= '4' && time[0] == '?') ans *= 2;
+    if(time[0] == '?' && time[1] == '?') ans *= 24;
+    if(time[3] == '?' && time[4] == '?') ans *= 60;
+    else if(time[4] == '?') ans *= 10;
+    else if(time[3] == '?') ans *= 6;
+    return ans;
+}
