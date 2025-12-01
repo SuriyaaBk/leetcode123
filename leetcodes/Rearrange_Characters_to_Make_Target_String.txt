@@ -1,0 +1,16 @@
+#define MIN(a,b) (a < b ? a : b)
+int rearrangeCharacters(char* s, char* target) {
+    int ans = 0, len = strlen(target), i = 0;
+    int* hash = calloc(26, sizeof(int));
+    for(i = 0; s[i] != '\0'; i++) hash[s[i] - 'a']++;
+    i = 0;
+    while(hash[target[i] - 'a'] > 0) {
+        hash[target[i++] - 'a']--;
+        if(len == i) {
+            ans++;
+            i = 0;
+        }
+    }
+    free(hash);
+    return ans;
+}
