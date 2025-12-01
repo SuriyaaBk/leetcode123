@@ -1,0 +1,16 @@
+/**
+ * Note: The returned array must be malloced, assume caller calls free().
+ */
+int* rearrangeArray(int* nums, int numsSize, int* returnSize) {
+    for(int i = 1; i < numsSize - 1; i++) {
+        while(nums[i] == ((nums[i + 1] + nums[i - 1]) / 2) + ((nums[i + 1] + nums[i - 1]) % 2)) {
+            int temp = nums[i];
+            nums[i] = nums[i - 1];
+            nums[i - 1] = temp;
+            i -= 2;
+            if(i <= 0) i = 1;
+        }
+    }
+    *returnSize = numsSize;
+    return nums;
+}
