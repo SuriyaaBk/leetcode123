@@ -1,0 +1,30 @@
+int numlen(int n) {
+    int a = 0;
+    while(n > 0) {
+        n >>= 1;
+        a++;
+    }
+    return a;
+}
+int revBinary(int n) {
+    int m = 1;
+    int x = numlen(n);
+    int a = 0;
+    while(x > 0) {
+        x--;
+        a += ((n >> x) & 1) * m;
+        m *= 2;
+    }
+    return a;
+}
+int compare(const void* a, const void* b) {
+    int x = revBinary(*(int*)a);
+    int y = revBinary(*(int*)b);
+    if(x == y) return *(int*)a - *(int*)b;
+    return x - y;
+}
+int* sortByReflection(int* nums, int numsSize, int* returnSize) {
+    qsort(nums,numsSize,sizeof(int),compare);
+    *returnSize = numsSize;
+    return nums;
+}
