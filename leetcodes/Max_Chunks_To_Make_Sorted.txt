@@ -1,0 +1,8 @@
+int maxChunksToSorted(int* arr, int arrSize) {
+    int ans = 0, diff = 0;
+    for(int i = 0; i < arrSize; i++) {
+        diff += arr[i] - i;
+        ans += (diff==0);
+    }
+    return ans;
+}
