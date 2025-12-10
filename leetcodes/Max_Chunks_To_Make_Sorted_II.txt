@@ -1,0 +1,16 @@
+int compare(const void* a,const void* b) {
+    return *(int*)a - *(int*)b;
+}
+int maxChunksToSorted(int* arr, int arrSize) {
+    int* sorted = (int*)malloc(arrSize * sizeof(int));
+    for(int i = 0; i < arrSize; i++) sorted[i] = arr[i];
+    qsort(sorted, arrSize, sizeof(int), compare);
+    int ans = 0;
+    long diff = 0;
+    for(int i = 0; i < arrSize; i++) {
+        diff += arr[i] - sorted[i];
+        ans += (diff==0);
+    }
+    free(sorted);
+    return ans;
+}
