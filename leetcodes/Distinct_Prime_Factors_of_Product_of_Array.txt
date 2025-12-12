@@ -1,0 +1,26 @@
+void primeChecker(int hash[], int n) {
+    while(n % 2 == 0) {
+        n /= 2;
+        hash[2] = 1;
+    }
+    for(int i = 3; i*i <= n; i+=2) {
+        while(n % i == 0) {
+            n /= i;
+            hash[i] = 1;
+        }
+    }
+    if(n > 1) hash[n] = 1;  
+}
+int distinctPrimeFactors(int* nums, int numsSize) {
+    int* hash = (int*)malloc(1000 * sizeof(int));
+    int ans = 0;
+    for(int i = 0; i < numsSize; i++) {
+        primeChecker(hash, nums[i]);
+    }
+    if(hash[2] == 1) ans += 1;
+    for(int i = 3; i < 1000; i+=2) {
+        if(hash[i] == 1) ans += 1;
+    }
+    free(hash);
+    return ans;
+}
