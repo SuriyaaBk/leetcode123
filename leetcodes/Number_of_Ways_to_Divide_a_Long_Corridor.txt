@@ -1,0 +1,14 @@
+int numberOfWays(char* corridor) {
+    int j = 0, c = 0, MOD = 1000000007;
+    long ans = 1;
+    for(int i = 0; corridor[i] != '\0'; i++) {
+        if(corridor[i] == 'S') {
+            c++;
+            if((c - 2) % 2 == 1) {
+                ans = ans * (i - j) % MOD;
+            }
+            j = i;
+        }
+    }
+    return c >= 2 && c % 2 == 0 ? ans : 0;
+}
