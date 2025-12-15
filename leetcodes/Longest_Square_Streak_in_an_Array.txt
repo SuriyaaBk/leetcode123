@@ -1,0 +1,16 @@
+int longestSquareStreak(int* nums, int numsSize) {
+    int* hash = (int*)malloc(100001 * sizeof(int));
+    for(int i = 0; i < numsSize; i++) hash[nums[i]] = 1;
+    int ans = 0;
+    for(int i = 2; i <= 316; i++) {
+        int count = 0, n = i;
+        while(hash[n] == 1) {
+            count++;
+            if(n > 316) break;
+            n = n * n;
+        }
+        if(count > ans) ans = count;
+    }
+    free(hash);
+    return ans >= 2 ? ans : -1;
+}
