@@ -1,0 +1,17 @@
+#define MAX(a,b) (a > b ? a : b)
+bool checkZeroOnes(char* s) {
+    int len, ones = 1, zeros = 1, max_ones = 0, max_zeros = 0;
+    for(len = 1; s[len] != '\0'; len++) {
+        if(s[len] == '0') {
+            if(s[len] == s[len - 1]) zeros++;
+            else ones = 1;
+        } else {
+            if(s[len] == s[len - 1]) ones++;
+            else zeros = 1;
+        }
+        max_zeros = MAX(max_zeros, zeros);
+        max_ones = MAX(max_ones, ones);
+    }
+    if(len == 1 && s[0] == '1') return true;
+    return max_ones > max_zeros ? true : false;
+}
