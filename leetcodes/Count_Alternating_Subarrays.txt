@@ -1,0 +1,9 @@
+long long countAlternatingSubarrays(int* nums, int numsSize) {
+    long long ans = 1, count = 1;
+    for(int i = 1; i < numsSize; i++) {
+        if(nums[i - 1] != nums[i]) count++;
+        else count = 1;
+        ans += count;
+    }
+    return ans;
+}
