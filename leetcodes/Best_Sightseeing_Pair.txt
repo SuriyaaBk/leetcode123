@@ -1,0 +1,11 @@
+int maxScoreSightseeingPair(int* values, int valuesSize) {
+    int max_i = values[0], ans = values[0] + values[1] - 1;
+    for(int i = 1; i < valuesSize; i++) {
+        int max_j = values[i] - i;
+        int sum = max_i + max_j;
+        int val = values[i] + i;
+        if(sum > ans) ans = sum;
+        if(val > max_i) max_i = val; 
+    }
+    return ans;
+}
