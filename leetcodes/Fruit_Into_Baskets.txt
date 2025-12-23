@@ -1,0 +1,21 @@
+int totalFruit(int* fruits, int fruitsSize) {
+    int* hash = (int*)calloc(fruitsSize, sizeof(int));
+    int ans = 0, left = 0, right = 0, c = 0;
+    while(right < fruitsSize) {
+        if(hash[fruits[right]] == 0) c++;
+        if(c == 3) {
+            while(hash[fruits[left]] > 1) {
+                hash[fruits[left]]--;
+                left++;
+            }
+            hash[fruits[left]]--;
+            left++;
+            c--;
+        }
+        hash[fruits[right]]++;
+        right++;
+        if(right - left > ans) ans = right - left;
+    }
+    free(hash);
+    return ans;
+}
