@@ -1,0 +1,17 @@
+int calculate(int* nums1, int nums1Size, int* nums2, int nums2Size) {
+    int ans = 0;
+    int* hash = (int*)calloc(100001, sizeof(int));
+    for(int i = 0; i < nums1Size; i++) hash[nums1[i]]++;
+    for(int i = 0; i < nums2Size; i++) {
+        for(int j = i + 1; j < nums2Size; j++) {
+            long sq = (long) nums2[i] * nums2[j];
+            int st = sqrt(sq);
+            if(hash[st] > 0 && sq == (long) st * st) ans += hash[st];
+        }
+    }
+    free(hash);
+    return ans;
+}
+int numTriplets(int* nums1, int nums1Size, int* nums2, int nums2Size) {
+    return calculate(nums1, nums1Size, nums2, nums2Size) + calculate(nums2, nums2Size, nums1, nums1Size);
+}
