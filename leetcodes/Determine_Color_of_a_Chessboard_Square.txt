@@ -1,0 +1,5 @@
+bool squareIsWhite(char* coordinates) {
+    int c = coordinates[0] - 'a' + 1 - coordinates[1] - '0';
+    if(c & 1) return true;
+    return false;
+}
