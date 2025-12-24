@@ -1,0 +1,16 @@
+int* asteroidCollision(int* asteroids, int asteroidsSize, int* returnSize) {
+    int* ans = (int*)malloc(asteroidsSize * sizeof(int));
+    int j = 0;
+    for(int i = 0; i < asteroidsSize; i++) {
+        if(j > 0 && ans[j - 1] > 0 && asteroids[i] < 0) {
+            while(j > 0 && ans[j - 1] > 0 && ans[j - 1] < abs(asteroids[i])) j--;
+            if(j > 0 && ans[j - 1] == abs(asteroids[i])) {
+                j--;
+                continue;
+            }
+            if(j == 0 || ans[j - 1] < 0) ans[j++] = asteroids[i];
+        } else ans[j++] = asteroids[i];
+    }
+    *returnSize = j;
+    return ans;
+}
