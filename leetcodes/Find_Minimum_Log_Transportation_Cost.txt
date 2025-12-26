@@ -1,0 +1,3 @@
+long long minCuttingCost(int n, int m, int k) {
+    return ((long long) fmax(0, fmax(n - k, m - k)) * k);
+}
