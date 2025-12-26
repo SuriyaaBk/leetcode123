@@ -1,0 +1,12 @@
+int maxDistToClosest(int* seats, int seatsSize) {
+    int i = 0;
+    while(i < seatsSize && seats[i] == 0) i++;
+    int j = i, ans = i;
+    for(i = i + 1; i < seatsSize; i++) {
+        if(seats[i] == 1) {
+            ans = fmax(ans, (i - j) / 2);
+            j = i;
+        }
+    }
+    return fmax(ans, (i - j - 1));
+}
