@@ -1,0 +1,8 @@
+int maxSubArray(int* nums, int numsSize) {
+    int max = nums[0], ans = nums[0];
+    for(int i = 1; i < numsSize; i++){
+        max = fmax(nums[i], max + nums[i]);
+        ans = fmax(ans, max);
+    }
+    return ans;
+}
