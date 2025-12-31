@@ -1,0 +1,8 @@
+int largestAltitude(int* gain, int gainSize) {
+    int ans = 0, altitude = 0;
+    for(int i = 0; i < gainSize; i++) {
+        altitude += gain[i];
+        if(altitude > ans) ans = altitude;
+    }
+    return ans;
+}
