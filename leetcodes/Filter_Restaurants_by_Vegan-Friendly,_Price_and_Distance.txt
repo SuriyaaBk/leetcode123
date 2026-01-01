@@ -1,0 +1,19 @@
+int compare(const void* a, const void* b) {
+    int* x = *(int**)a;
+    int* y = *(int**)b;
+    if(x[1] == y[1]) return y[0] - x[0];
+    return y[1] - x[1];
+}
+int* filterRestaurants(int** restaurants, int restaurantsSize, int* restaurantsColSize, int veganFriendly, int maxPrice, int maxDistance, int* returnSize) {
+    qsort(restaurants, restaurantsSize, sizeof(int*),compare);
+    int* ans = (int*)malloc(restaurantsSize * sizeof(int));
+    int j = 0;
+    for(int i = 0; i < restaurantsSize; i++) {
+        if(veganFriendly == 1 && restaurants[i][2] == 0) continue;
+        if(maxDistance >= restaurants[i][4] && maxPrice >= restaurants[i][3]) {
+            ans[j++] = restaurants[i][0];
+        } 
+    }   
+    *returnSize = j;
+    return ans;
+}
