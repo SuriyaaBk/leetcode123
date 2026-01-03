@@ -1,0 +1,22 @@
+int minLength(int* nums, int numsSize, int k) {
+    int* hash = (int*)calloc(100001, sizeof(int));
+    int i = 0, ans = INT_MAX;
+    long sum = 0;
+    for(int j = 0; j < numsSize; j++) {
+        if(hash[nums[j]] == 0) {
+            sum += nums[j];
+        }
+        hash[nums[j]]++;
+        while(sum >= k) {
+            ans = fmin(ans, j - i + 1);
+            hash[nums[i]]--;
+            if(hash[nums[i]] == 0) {
+                sum -= nums[i];
+            }
+            i++;
+        }
+    }
+    free(hash);
+    if(ans == INT_MAX) return -1;
+    return ans;
+}
