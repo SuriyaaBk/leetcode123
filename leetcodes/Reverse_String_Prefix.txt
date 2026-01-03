@@ -1,0 +1,11 @@
+void reverse (char* s, int l, int r) {
+    while(l < r) {
+        char temp = s[l];
+        s[l++] = s[r];
+        s[r--] = temp;
+    }
+}
+char* reversePrefix(char* s, int k) {
+    reverse(s, 0, k - 1);
+    return s;
+}
