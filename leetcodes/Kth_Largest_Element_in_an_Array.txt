@@ -1,0 +1,16 @@
+int findKthLargest(int* nums, int numsSize, int k) {
+    int* freq = (int*)calloc(20001, sizeof(int));
+    int ans = 0;
+    for(int i = 0; i < numsSize; i++) {
+        freq[nums[i] + 10000]++;
+    }  
+    for(int i = 20000; i >= 0; i--) {
+        if(freq[i] > 0) {
+            k -= freq[i];
+            ans = i - 10000;
+        }
+        if(k <= 0) return ans;
+    }
+    free(freq);
+    return ans;
+}
