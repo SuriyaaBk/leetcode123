@@ -1,0 +1,38 @@
+/**
+ * Definition for a binary tree node.
+ * struct TreeNode {
+ *     int val;
+ *     struct TreeNode *left;
+ *     struct TreeNode *right;
+ * };
+ */
+int compare(const void* a, const void* b) {
+    return *(long long*)b > *(long long*)a;
+}
+long long kthLargestLevelSum(struct TreeNode* root, int k) {
+    long long* hash = (long long*)malloc(100001 * sizeof(long long));
+    struct TreeNode** queue = (struct TreeNode**)malloc(100001 * (sizeof(struct TreeNode*)));
+    int front = 0, rear = 0, ind = 0;
+    queue[rear++] = root;
+    while(front < rear) {
+        long long sum = 0;
+        int size = rear - front;
+        for(int i = 0; i < size; i++) {
+            struct TreeNode* node = queue[front++];
+            sum += node->val;
+            if(node->left != NULL) queue[rear++] = node->left;
+            if(node->right != NULL) queue[rear++] = node->right;
+        }
+        hash[ind++] = sum;
+    }
+    if(ind < k) {
+    free(hash);
+    free(queue);
+    return -1;
+    }
+    qsort(hash, ind, sizeof(long long), compare);
+    long long ans = hash[k - 1];
+    free(hash);
+    free(queue);
+    return ans;
+}
