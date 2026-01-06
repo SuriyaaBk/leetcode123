@@ -1,0 +1,23 @@
+/**
+ * Definition for a binary tree node.
+ * struct TreeNode {
+ *     int val;
+ *     struct TreeNode *left;
+ *     struct TreeNode *right;
+ * };
+ */
+/**
+ * Note: The returned array must be malloced, assume caller calls free().
+ */
+void dfs(struct TreeNode* root, int* ans, int* returnSize) {
+    if(root == NULL) return;
+    ans[(*returnSize)++] = root->val;
+    dfs(root->left, ans, returnSize);
+    dfs(root->right, ans, returnSize);
+}
+int* preorderTraversal(struct TreeNode* root, int* returnSize) {
+    int* ans = (int*)malloc(101 * sizeof(int));
+    *returnSize = 0;
+    dfs(root, ans, returnSize);
+    return ans;
+}
