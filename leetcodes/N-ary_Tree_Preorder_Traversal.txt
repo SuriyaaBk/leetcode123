@@ -1,0 +1,28 @@
+/**
+ * Definition for a Node.
+ * struct Node {
+ *     int val;
+ *     int numChildren;
+ *     struct Node** children;
+ * };
+ */
+
+/**
+ * Note: The returned array must be malloced, assume caller calls free().
+ */
+int* preorder(struct Node* root, int* returnSize) {
+    int* ans = (int*)malloc(10001 * sizeof(int));
+    *returnSize = 0;
+    if(root == NULL) return ans;
+    struct Node* stack[10001];
+    int top = -1;
+    stack[++top] = root;
+    while(top >= 0) {
+        struct Node* node = stack[top--];
+        ans[(*returnSize)++] = node->val;
+        for(int i = node->numChildren - 1; i >= 0; i--) {
+            stack[++top] = node->children[i];
+        }
+    }
+    return ans;
+}
