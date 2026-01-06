@@ -1,0 +1,36 @@
+/**
+ * Definition for a binary tree node.
+ * struct TreeNode {
+ *     int val;
+ *     struct TreeNode *left;
+ *     struct TreeNode *right;
+ * };
+ */
+int maxLevelSum(struct TreeNode* root) {
+    if(!root) return 0;
+    struct TreeNode** queue = (struct TreeNode**)malloc(10001 * sizeof(struct TreeNode*));
+    int front = 0, rear = 0;
+    queue[rear++] = root;
+    int level = 1, maxlevel = 1, maxsum = root->val;
+    while(front < rear) {
+        int size = rear - front;
+        int sum = 0;
+        for(int i = 0; i < size; i++) {
+            struct TreeNode* node = queue[front++];
+            sum += node->val;
+            if(node->left != NULL) {
+                queue[rear++] = node->left;
+            }
+            if(node->right != NULL) {
+                queue[rear++] = node->right;
+            }
+        }
+        if(sum > maxsum) {
+            maxsum = sum;
+            maxlevel = level;
+        }
+        level++;
+    } 
+    free(queue);
+    return maxlevel;
+}
