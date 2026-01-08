@@ -1,0 +1,24 @@
+int length(int n) {
+    int len = 0;
+    while(n > 0) {
+        n /= 10;
+        len++;
+    }
+    return len - 1;
+}
+char* thousandSeparator(int n) {
+    if(n == 0) return "0";
+    int x = n, c = 0, len = length(n) + length(n) / 3;
+    char* ans = (char*)malloc((len + 2) * sizeof(char));
+    ans[len + 1] = '\0';
+    while(x > 0) {
+        ans[len--] = (x % 10) + '0';
+        c++;
+        if(c == 3 && len > 0) {
+            ans[len--] = '.';
+            c = 0;
+        }
+        x /= 10;
+    }
+    return ans;
+}
