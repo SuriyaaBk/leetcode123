@@ -1,0 +1,10 @@
+bool isIdealPermutation(int* nums, int numsSize) {
+    if(numsSize == 1) return true;
+    long local = 0, global = nums[0], diff = nums[0];
+    for(int i = 1; i < numsSize; i++) {
+        diff += nums[i] - i;
+        if(diff > 0) global += diff;
+        if(nums[i] < nums[i - 1]) local++;
+    }
+    return local == global;
+}
