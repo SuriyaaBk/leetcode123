@@ -1,0 +1,10 @@
+char* generateTheString(int n) {
+    char* ans = (char*)malloc((n + 1) * sizeof(int));
+    int ind = 0;
+    if((n & 1) == 0) ans[ind++] = 'a';
+    for(int i = ind; i < n; i++) {
+        ans[ind++] = 's';
+    }
+    ans[ind] = '\0';
+    return ans;
+}
