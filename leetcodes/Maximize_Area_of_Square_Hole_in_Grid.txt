@@ -1,0 +1,17 @@
+class Solution {
+    func maximizeSquareHoleArea(_ n: Int, _ m: Int, _ hBars: [Int], _ vBars: [Int]) -> Int {
+        func maxLen(_ Bars: [Int]) -> Int {
+            var count = 2, length = 2
+            for i in 1 ..< Bars.count {
+                if Bars[i] - Bars[i-1] == 1 {count += 1
+                } else {count = 2}
+                length = max(length, count)
+            }
+            return length
+        }
+        let hBars = hBars.sorted()
+        let vBars = vBars.sorted()
+        var side = min(maxLen(hBars), maxLen(vBars))
+        return side * side
+    }
+}
