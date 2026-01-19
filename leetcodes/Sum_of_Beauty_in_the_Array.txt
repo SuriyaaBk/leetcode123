@@ -1,0 +1,15 @@
+int sumOfBeauties(int* nums, int numsSize) {
+    int* right = (int*)malloc(numsSize * sizeof(int));
+    right[numsSize - 1] = nums[numsSize - 1];
+    for(int i = numsSize - 2; i >= 0; i--) {
+        right[i] = fmin(nums[i], right[i + 1]);
+    }   
+    int left = nums[0], ans = 0;
+    for(int i = 1; i < numsSize - 1; i++) {
+        if(left < nums[i] && nums[i] < right[i + 1]) ans += 2;
+        else if(nums[i - 1] < nums[i] && nums[i] < nums[i + 1]) ans += 1;
+        if(nums[i] > left) left = nums[i];
+    }
+    free(right);
+    return ans;
+}
