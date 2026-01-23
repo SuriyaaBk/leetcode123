@@ -1,0 +1,8 @@
+int countKDifference(int* nums, int numsSize, int k) {
+    int* hash = (int*)calloc(101, sizeof(int));
+    int ans = 0;
+    for(int i = 0; i < numsSize; i++) hash[nums[i]]++;
+    for(int i = 1; i + k <= 100; i++) ans += hash[i] * hash[i + k];
+    free(hash);
+    return ans;
+}
