@@ -1,0 +1,7 @@
+int findSpecialInteger(int* arr, int arrSize) {
+    int i = 0, j = (arrSize + 3) / 4;
+    for( ; j < arrSize; i++, j++) {
+        if(arr[i] == arr[j]) return arr[i];
+    }
+    return arr[i];
+}
