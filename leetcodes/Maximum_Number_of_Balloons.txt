@@ -1,0 +1,12 @@
+int maxNumberOfBalloons(char* text) {
+    int ans = INT_MAX, hash[26] = {};
+    for(int i = 0; text[i] != '\0'; i++) {
+        hash[text[i] - 'a'] += 1;
+    }
+    if(hash['b' - 'a'] < ans) ans = hash['b' - 'a'];
+    if(hash['a' - 'a'] < ans) ans = hash['a' - 'a'];
+    if(hash['n' - 'a'] < ans) ans = hash['n' - 'a'];
+    if(hash['l' - 'a'] / 2 < ans) ans = hash['l' - 'a'] / 2;
+    if(hash['o' - 'a'] / 2 < ans) ans = hash['o' - 'a'] / 2;
+    return ans;
+}
