@@ -1,0 +1,8 @@
+bool isBalanced(char* num) {
+    int odd = 0, even = 0;
+    for(int i = 0; num[i] != '\0'; i++) {
+        if(i % 2) odd += num[i] - '0';
+        else even += num[i] - '0';
+    }
+    return odd == even;
+}
