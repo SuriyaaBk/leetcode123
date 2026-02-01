@@ -1,0 +1,26 @@
+char* reverseByType(char* s) {
+    int len = strlen(s), l = 0, r = len - 1, a = 0, b = len - 1;
+    while(l < r) {
+        if(s[l] < 'a' || s[l] > 'z') l++;
+        else if(s[r] < 'a' || s[r] > 'z') r--;
+        else {
+            char c = s[l];
+            s[l] = s[r];
+            s[r] = c;
+            l++;
+            r--;
+        }
+    }
+    while(a < b) {
+        if(s[a] >= 'a' && s[a] <= 'z') a++;
+        else if(s[b] >= 'a' && s[b] <= 'z') b--;
+        else {
+            char c = s[a];
+            s[a] = s[b];
+            s[b] = c;
+            a++;
+            b--;
+        }
+    }
+    return s;
+}
