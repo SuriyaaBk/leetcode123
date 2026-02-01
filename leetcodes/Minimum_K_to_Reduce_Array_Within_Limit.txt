@@ -1,0 +1,17 @@
+int minimumK(int* nums, int numsSize) {
+    bool nonPos(long long k) {
+        long long val = 0;
+        for(int i = 0; i < numsSize; i++) {
+            val += (nums[i] + k - 1) / k;
+        }
+        return val <= k * k; 
+    }
+    long long left = 1, right = INT_MAX;
+    while(left < right) {
+        long long mid = (left + right) / 2;
+        long long n = nonPos(mid);
+        if(n) right = mid;
+        else left = mid + 1; 
+    }
+    return (int)left;
+}
