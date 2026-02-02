@@ -1,0 +1,27 @@
+char* findDifferentBinaryString(char** nums, int numsSize) {
+    int num = 0, x = 0, y = 0, n = strlen(nums[0]), ind = n;
+    int* hash = (int*)malloc(131072 * sizeof(int));
+    char* ans = (char*)malloc((n + 1) * sizeof(int));
+    for(int i = 0; i <= n; i++) ans[i] = '0';
+    for(int i = 0; i < numsSize; i++) {
+        num = 0, x = 1;
+        for(int j = n - 1; j >= 0; j--) {
+            num += (nums[i][j] - '0') * x;
+            x *= 2;
+        }
+        hash[num] = 1;
+    }    
+    for(int i = 0; i < 131072; i++) {
+        if(hash[i] != 1) {
+            y = i;
+            ans[ind--] = '\0'; 
+            break;
+        }
+    }
+    while(y > 0) {
+        ans[ind--] = (y % 2) + '0';
+        y /= 2;
+    }
+    free(hash);
+    return ans;
+}
