@@ -1,0 +1,17 @@
+int minimumSum(int* nums, int n) {
+    int* left = (int*)malloc(n * sizeof(int));
+    int* right = (int*)malloc(n * sizeof(int));
+    int l = INT_MAX, r = INT_MAX, ans = INT_MAX;
+    for(int i = 0; i < n; i++) {
+        l = fmin(l, nums[i]);
+        r = fmin(r, nums[n - i - 1]);
+        left[i] = l;
+        right[n - i - 1] = r;
+    }
+    for(int i = 0; i < n; i++) {
+        if(nums[i] > left[i] && nums[i] > right[i]) ans = fmin(ans, left[i] + nums[i] + right[i]);
+    }
+    free(left);
+    free(right);
+    return ans == INT_MAX ? -1 : ans;
+}
