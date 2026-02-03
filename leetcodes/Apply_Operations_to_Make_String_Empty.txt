@@ -1,0 +1,16 @@
+char* lastNonEmptyString(char* s) {
+    char* ans = (char*)malloc(27 * sizeof(int));
+    int* hash = (int*)calloc(26, sizeof(int));
+    int max = 0, j = 0;
+    for(int i = 0; s[i] != '\0'; i++) {
+        int k = s[i] - 'a';
+        hash[k]++;
+        if(hash[k] > max) {
+            j = 0;
+            max = hash[k];
+            ans[j++] = s[i];
+        } else if(hash[k] == max) ans[j++] = s[i];
+    }
+    ans[j] = '\0';
+    return ans;
+}
