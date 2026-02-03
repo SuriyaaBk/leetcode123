@@ -1,0 +1,10 @@
+int maxDistance(int** arrays, int arraysSize, int* arraysColSize) {
+    int smallest = arrays[0][0], biggest = arrays[0][arraysColSize[0] - 1], ans = 0;
+    for(int i = 1; i < arraysSize; i++) {
+        ans = fmax(ans, biggest - arrays[i][0]);
+        ans = fmax(ans, arrays[i][arraysColSize[i] - 1] - smallest);
+        smallest = fmin(smallest, arrays[i][0]);
+        biggest = fmax(biggest, arrays[i][arraysColSize[i] - 1]);
+    }
+    return ans;
+}
