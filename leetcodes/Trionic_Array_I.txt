@@ -1,0 +1,10 @@
+bool isTrionic(int* nums, int numsSize) {
+    int i = 1;
+    while(i < numsSize && nums[i - 1] < nums[i]) i++;
+    if(i == 1 || i == numsSize) return false;
+    int j = i;
+    while(i < numsSize && nums[i - 1] > nums[i]) i++;
+    if(i == j || i == numsSize) return false;
+    while(i < numsSize && nums[i - 1] < nums[i]) i++;
+    return i == numsSize;
+}
