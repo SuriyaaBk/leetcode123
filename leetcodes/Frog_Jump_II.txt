@@ -1,0 +1,7 @@
+int maxJump(int* stones, int stonesSize) {
+    int ans = stones[1] - stones[0];
+    for(int i = 2; i < stonesSize; i++) {
+        ans = fmax(ans, stones[i] - stones[i - 2]);
+    }
+    return ans;
+}
